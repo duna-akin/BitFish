@@ -25,7 +25,15 @@ enum
 };
 
 // Getters
+bool bm_is_adjacent(uint8_t from, uint8_t to);
+uint8_t bm_get_room_id(uint8_t idx);
+bool bm_is_pond(uint8_t idx);
+bool bm_has_fish(uint8_t idx, uint8_t fish_bit);
 
 // Setters
+void bm_set_adjacent(uint8_t from, uint8_t to, bool on);
+void bm_set_room_id(uint8_t idx, uint8_t id3);
+void bm_set_pond(uint8_t idx, bool on);
+void bm_set_fish(uint8_t idx, uint8_t fish_bit, bool on);
 
 #endif
