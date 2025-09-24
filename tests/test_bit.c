@@ -2,7 +2,7 @@
 // scratch file to test bit manipulation functions in bit_manip.h
 
 #include <stdio.h>
-#include "bit_manip.h"
+#include "../src/bit_manip.h"
 
 unsigned short room[8] = {0};
 
