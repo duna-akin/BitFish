@@ -14,6 +14,7 @@ int main(void)
     // set 0 adjacent to 1
     bm_set_adjacent(0, 1, true);
 
+    // all work!
     printf("adj 0->0 = %d\n", bm_is_adjacent(0, 0));
     printf("adj 0->1 = %d\n", bm_is_adjacent(0, 1));
     printf("adj 0->2 = %d\n", bm_is_adjacent(0, 2));
