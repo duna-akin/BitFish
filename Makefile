@@ -8,7 +8,7 @@ fish_game: src/main.c src/game.c src/bit_manip.c src/file.c
 test_bit: tests/test_bit.c src/bit_manip.c src/bit_manip.h
 	gcc -c tests/test_bit.c -o test_bit.o
 	gcc -c src/bit_manip.c -o bit_manip.o
-	gcc -o test_bit test_bit.o bit_manip.o
+	gcc -o test_bit test_bit.o bit_manip.o	
 	
 clean:
 	rm -f fish_game test_bit test_game
