@@ -1,0 +1,8 @@
+# Ignore editor settings
+.vscode/
+
+# Ignore object files and executables
+*.o
+fish_game
+test_bit
+test_game
