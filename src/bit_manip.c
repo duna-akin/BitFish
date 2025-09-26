@@ -54,3 +54,20 @@ void bm_set_room_id(uint8_t idx, uint8_t id3)
     // set bits 8..10: take lowest 3 bits of id3, shift into place, OR
     room[idx] |= (unsigned short)((id3 & 0x7u) << 8);
 }
+
+// true if this room is the pond (bit 11 set)
+bool bm_is_pond(uint8_t idx)
+{
+    return (room[idx] & (unsigned short)(1u << 11)) != 0;
+}
+
+// set or clear the pond flag at bit 11
+void bm_set_pond(uint8_t idx, bool on)
+{
+    unsigned short mask = (unsigned short)(1u << 11);
+
+    if (on)
+        room[idx] |= mask; // turn bit on
+    else
+        room[idx] &= ~mask; // turn bit off
+}
