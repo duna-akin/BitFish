@@ -37,3 +37,10 @@ bool bm_is_adjacent(uint8_t from, uint8_t to)
     bool condition = (room[from] & mask) != 0;
     return condition;
 }
+
+// Return the 3-bit room id stored in bits 8..10
+uint8_t bm_get_room_id(uint8_t idx)
+{
+    // Move bits 8..10 down to 0..2, then keep only 3 bits (0b111 = 0x7).
+    return (uint8_t)((room[idx] >> 8) & 0x7);
+}
