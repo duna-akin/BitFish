@@ -71,3 +71,20 @@ void bm_set_pond(uint8_t idx, bool on)
     else
         room[idx] &= ~mask; // turn bit off
 }
+
+// true if a specific fish (12=one,13=two,14=red,15=blue) is in this room
+bool bm_has_fish(uint8_t idx, uint8_t fish_bit)
+{
+    // fish_bit is the exact bit index (12..15)
+    return (room[idx] & (unsigned short)(1u << fish_bit)) != 0;
+}
+
+// place or remove a specific fish bit (12..15) in this room
+void bm_set_fish(uint8_t idx, uint8_t fish_bit, bool on)
+{
+    unsigned short mask = (unsigned short)(1u << fish_bit);
+    if (on)
+        room[idx] |= mask;
+    else
+        room[idx] &= ~mask;
+}
