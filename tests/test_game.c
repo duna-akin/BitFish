@@ -19,6 +19,9 @@ int main(void)
     game_move(&p, 1);
     assert(p.current_room == 1);
 
+    game_move(&p, 0);
+    assert(p.current_room == 1);
+
     printf("All game tests passed!\n");
     return 0;
 }
