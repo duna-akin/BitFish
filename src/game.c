@@ -9,7 +9,6 @@ void game_init(Player *pp)
 
     if (pp == NULL)
     {
-        printf("player pointer is not initialized.");
         return;
     }
 
@@ -22,7 +21,6 @@ bool game_move(Player *pp, uint8_t to_room)
 {
     if (to_room < 0 || to_room > 7)
     {
-        printf("Illegal room number.");
         return false;
     }
 
