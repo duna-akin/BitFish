@@ -19,3 +19,4 @@ test_game: tests/test_game.c src/bit_manip.c src/bit_manip.h src/game.c src/game
 clean:
 	rm -f fish_game test_bit test_game
 	rm -f *.o *~
+	rm -f src/*.o
