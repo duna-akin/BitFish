@@ -10,4 +10,11 @@ unsigned short room[8] = {0};
 
 int main(void)
 {
+
+    Player p;
+    game_init(&p);
+    assert(p.current_room == 0 && p.bag_bits == 0);
+
+    printf("All game tests passed!\n");
+    return 0;
 }
