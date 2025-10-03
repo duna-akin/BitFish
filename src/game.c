@@ -1,4 +1,4 @@
-// by duna-akin on 09/26/2025
+// by duna-akin on 10/03/2025
 
 #include "game.h"
 #include "bit_manip.h"
@@ -19,17 +19,26 @@ void game_init(Player *pp)
 
 bool game_move(Player *pp, uint8_t to_room)
 {
-    if (to_room < 0 || to_room > 7)
+    // illegal move check
+    if (to_room > 7 || !bm_is_adjacent(pp->current_room, to_room))
     {
         return false;
     }
 
-    // check adjacency
-    if (bm_is_adjacent(pp->current_room, to_room))
+    pp->current_room = to_room;
+    return true;
+}
+
+bool game_pick(Player *pp, uint8_t fish_bit)
+{
+    // illegal fish pick-up
+    if (fish_bit < 12 || fish_bit > 15 || !bm_has_fish(pp->current_room, fish_bit))
     {
-        pp->current_room = to_room;
-        return true;
+        return false;
     }
 
-    return false;
+    bm_set_fish(pp->current_room, fish_bit, false);
+    pp->bag_bits |= (1u << fish_bit);
+
+    return true;
 }
