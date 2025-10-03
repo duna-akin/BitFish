@@ -15,6 +15,10 @@ int main(void)
     game_init(&p);
     assert(p.current_room == 0 && p.bag_bits == 0);
 
+    bm_set_adjacent(0, 1, true);
+    game_move(&p, 1);
+    assert(p.current_room == 1);
+
     printf("All game tests passed!\n");
     return 0;
 }
