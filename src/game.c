@@ -20,7 +20,7 @@ void game_init(Player *pp)
 bool game_move(Player *pp, uint8_t to_room)
 {
     // illegal move check
-    if (to_room > 7 || !bm_is_adjacent(pp->current_room, to_room))
+    if (!pp || to_room > 7 || !bm_is_adjacent(pp->current_room, to_room))
     {
         return false;
     }
@@ -32,13 +32,27 @@ bool game_move(Player *pp, uint8_t to_room)
 bool game_pick(Player *pp, uint8_t fish_bit)
 {
     // illegal fish pick-up
-    if (fish_bit < 12 || fish_bit > 15 || !bm_has_fish(pp->current_room, fish_bit))
+    if (!pp || fish_bit < 12 || fish_bit > 15 || !bm_has_fish(pp->current_room, fish_bit))
     {
         return false;
     }
 
     bm_set_fish(pp->current_room, fish_bit, false);
     pp->bag_bits |= (1u << fish_bit);
+
+    return true;
+}
+
+bool game_drop(Player *pp, uint8_t fish_bit)
+{
+    // illegal fish drop
+    if (!pp || fish_bit < 12 || fish_bit > 15 || bm_has_fish(pp->current_room, fish_bit) || (pp->bag_bits & (1u << fish_bit)) == 0)
+    {
+        return false;
+    }
+
+    bm_set_fish(pp->current_room, fish_bit, true);
+    pp->bag_bits &= ~(1u << fish_bit);
 
     return true;
 }
