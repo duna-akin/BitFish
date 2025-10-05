@@ -227,4 +227,6 @@ void game_print_menu(const Player *pp)
             options++;
         }
     }
+
+    printf("------------------------------------------- \n\n");
 }
