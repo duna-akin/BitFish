@@ -56,3 +56,41 @@ bool game_drop(Player *pp, uint8_t fish_bit)
 
     return true;
 }
+
+bool game_is_victory(void)
+{
+
+    int pond_index = -1;
+
+    // loop through rooms 0 - 7
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        if (bm_is_pond(i))
+        {
+            // store the found index for later checks
+            pond_index = (int)i;
+            break;
+        }
+    }
+
+    // no pond found: impossible to win
+    if (pond_index == -1)
+    {
+        return false;
+    }
+
+    // pass the INDEX to bm_has_fish for all four fish bits (12..15)
+    if (bm_has_fish((uint8_t)pond_index, 12) &&
+        bm_has_fish((uint8_t)pond_index, 13) &&
+        bm_has_fish((uint8_t)pond_index, 14) &&
+        bm_has_fish((uint8_t)pond_index, 15))
+    {
+        return true;
+    }
+
+    return false;
+}
+
+void game_print_menu(const Player *pp)
+{
+}
