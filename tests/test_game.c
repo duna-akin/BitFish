@@ -10,7 +10,6 @@ unsigned short room[8] = {0};
 
 int main(void)
 {
-
     // clear everything first
     for (int i = 0; i < 8; i++)
         room[i] = 0;
@@ -34,14 +33,33 @@ int main(void)
 
     Player p;
     game_init(&p);
-    assert(p.current_room == 0 && p.bag_bits == 0);
+    assert(p.current_room == 0);
+    assert(p.bag_bits == 0);
 
-    bm_set_adjacent(0, 1, true);
-    game_move(&p, 1);
+    // movement: legal 0->1, illegal 1->0
+    assert(game_move(&p, 1) == true);
+    assert(p.current_room == 1);
+    assert(game_move(&p, 0) == false);
     assert(p.current_room == 1);
 
-    game_move(&p, 0);
-    assert(p.current_room == 1);
+    // go back to 0 by editing the map (enable 1->0), then move
+    bm_set_adjacent(1, 0, true);
+    assert(game_move(&p, 0) == true);
+    assert(p.current_room == 0);
+
+    // room 0 has fish 12 and 14; pick 12
+    assert(bm_has_fish(0, 12) == true);
+    assert(game_pick(&p, 12) == true);
+    assert(bm_has_fish(0, 12) == false);    // removed from room
+    assert((p.bag_bits & (1u << 12)) != 0); // added to bag
+
+    // pick 14 as well (carry multiple fish)
+    assert(game_pick(&p, 14) == true);
+    assert(bm_has_fish(0, 14) == false);
+    assert((p.bag_bits & (1u << 14)) != 0);
+
+    // try picking fish not present in room
+    assert(game_pick(&p, 13) == false);
 
     printf("All game tests passed!\n");
     return 0;
