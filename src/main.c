@@ -82,7 +82,125 @@ int main(int argc, char *argv[])
     printf("Welcome to BitFish!\n");
     printf("Collect all four fish (one, two, red, blue) and bring them to the pond to win!\n\n");
 
-    // MAIN GAME LOOP HERE
+    while (true)
+    {
+        // check for victory condition
+        if (game_is_victory())
+        {
+            printf("\n🎉 Congratulations! You've collected all fish and brought them to the pond!\n");
+            printf("You win! Thanks for playing BitFish!\n");
+            break;
+        }
+
+        // display current game state and options
+        game_print_menu(&player);
+
+        // get user input
+        printf("Enter your choice: ");
+        int choice;
+        if (scanf("%d", &choice) != 1)
+        {
+            printf("Invalid input. Please enter a number.\n\n");
+            // clear input buffer
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF)
+                ;
+            continue;
+        }
+
+        printf("\n"); // add spacing
+
+        // process user choice
+        int option_count = 0;
+        bool action_taken = false;
+
+        // count movement options and handle movement
+        for (uint8_t i = 0; i < 8; i++)
+        {
+            if (bm_is_adjacent(player.current_room, i))
+            {
+                if (choice == option_count)
+                {
+                    if (game_move(&player, i))
+                    {
+                        if (i == player.current_room)
+                        {
+                            printf("You stay in room %u.\n\n", bm_get_room_id(i));
+                        }
+                        else
+                        {
+                            printf("You move to room %u.\n\n", bm_get_room_id(i));
+                        }
+                        action_taken = true;
+                        break;
+                    }
+                }
+                option_count++;
+            }
+        }
+
+        if (action_taken)
+            continue;
+
+        // handle fish drop actions (fish in bag)
+        for (int fish_bit = 12; fish_bit <= 15; fish_bit++)
+        {
+            if (player.bag_bits & (1u << fish_bit))
+            {
+                if (choice == option_count)
+                {
+                    if (game_drop(&player, fish_bit))
+                    {
+                        const char *fish_names[] = {"one", "two", "red", "blue"};
+                        printf("You put down the %s fish.\n\n", fish_names[fish_bit - 12]);
+                        action_taken = true;
+                        break;
+                    }
+                    else
+                    {
+                        printf("Cannot drop fish here.\n\n");
+                        action_taken = true;
+                        break;
+                    }
+                }
+                option_count++;
+            }
+        }
+
+        if (action_taken)
+            continue;
+
+        // handle fish pickup actions (fish in room but not in bag)
+        for (int fish_bit = 12; fish_bit <= 15; fish_bit++)
+        {
+            if (bm_has_fish(player.current_room, fish_bit) &&
+                !(player.bag_bits & (1u << fish_bit)))
+            {
+                if (choice == option_count)
+                {
+                    if (game_pick(&player, fish_bit))
+                    {
+                        const char *fish_names[] = {"one", "two", "red", "blue"};
+                        printf("You pick up the %s fish.\n\n", fish_names[fish_bit - 12]);
+                        action_taken = true;
+                        break;
+                    }
+                    else
+                    {
+                        printf("Cannot pick up that fish.\n\n");
+                        action_taken = true;
+                        break;
+                    }
+                }
+                option_count++;
+            }
+        }
+
+        if (!action_taken)
+        {
+            printf("Invalid choice. Please try again.\n\n");
+        }
+    }
 
     return 0;
 }
