@@ -61,6 +61,23 @@ int main(void)
     // try picking fish not present in room
     assert(game_pick(&p, 13) == false);
 
+    // move to pond room (1) and drop 12 there
+    assert(game_move(&p, 1) == true);
+    assert(game_drop(&p, 12) == true);
+    assert(bm_has_fish(1, 12) == true);     // now in room
+    assert((p.bag_bits & (1u << 12)) == 0); // removed from bag
+
+    // room already has 12 -> cannot drop again
+    assert(game_drop(&p, 12) == false);
+
+    // drop 14 as well
+    assert(game_drop(&p, 14) == true);
+    assert(bm_has_fish(1, 14) == true);
+    assert((p.bag_bits & (1u << 14)) == 0);
+
+    // illegal drop not carrying 15
+    assert(game_drop(&p, 15) == false);
+
     printf("All game tests passed!\n");
     return 0;
 }
