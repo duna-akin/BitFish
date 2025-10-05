@@ -21,7 +21,7 @@ bool file_load_rooms(const char *path)
         unsigned short value;
 
         // read hexadecimal value (0x format)
-        if (fscanf(file, "0x%x", &value) != 1)
+        if (fscanf(file, "0x%hx", &value) != 1)
         {
             fclose(file);
             return false;
