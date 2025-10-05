@@ -1,4 +1,5 @@
 // by duna-akin on 10/03/2025
+// functions to manipulate and change game state
 
 #include "game.h"
 #include "bit_manip.h"
@@ -6,8 +7,7 @@
 
 void game_init(Player *pp)
 {
-
-    if (pp == NULL)
+    if (!pp)
     {
         return;
     }
