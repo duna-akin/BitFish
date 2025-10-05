@@ -93,4 +93,138 @@ bool game_is_victory(void)
 
 void game_print_menu(const Player *pp)
 {
+    // show the actual room ID (not just the array index)
+    printf("Room Number: %u\n\n", bm_get_room_id(pp->current_room));
+
+    // gather adjacent rooms
+    printf("Room Movement Selection:\n");
+    uint8_t adj_list[8];
+    size_t options = 0;
+
+    for (uint8_t i = 0; i < 8; i++)
+    {
+        if (bm_is_adjacent(pp->current_room, i))
+        {
+            adj_list[options] = i;
+            if (i == pp->current_room)
+            {
+                printf("%zu - stay in room %u\n", options, i);
+            }
+            else
+            {
+                printf("%zu - move to room %u\n", options, i);
+            }
+            options++;
+        }
+    }
+
+    // print fish in bag
+    printf("\nFish you have: ");
+    bool has_any = false; // track if we print any fish
+    for (int i = 12; i < 16; i++)
+    {
+        if (pp->bag_bits & (1u << i))
+        {
+            has_any = true;
+            switch (i)
+            {
+            case 12:
+                printf("one fish ");
+                break;
+            case 13:
+                printf("two fish ");
+                break;
+            case 14:
+                printf("red fish ");
+                break;
+            case 15:
+                printf("blue fish ");
+                break;
+            }
+        }
+    }
+    if (!has_any)
+        printf("none"); // show "none" if bag empty
+    printf("\n");
+
+    // print available fish
+    printf("Available Fish: ");
+    bool found_room_fish = false; // track if any fish in room
+    for (int i = 12; i < 16; i++)
+    {
+        if (bm_has_fish(pp->current_room, i))
+        {
+            found_room_fish = true;
+            switch (i)
+            {
+            case 12:
+                printf("one fish ");
+                break;
+            case 13:
+                printf("two fish ");
+                break;
+            case 14:
+                printf("red fish ");
+                break;
+            case 15:
+                printf("blue fish ");
+                break;
+            }
+        }
+    }
+    if (!found_room_fish)
+        printf("none");
+    printf("\n\n");
+
+    // print fish options
+    printf("Fish Options:\n");
+
+    // drop options (fish in bag)
+    for (int i = 12; i < 16; i++)
+    {
+        if (pp->bag_bits & (1u << i))
+        {
+            switch (i)
+            {
+            case 12:
+                printf("%zu - put down one fish\n", options);
+                break;
+            case 13:
+                printf("%zu - put down two fish\n", options);
+                break;
+            case 14:
+                printf("%zu - put down red fish\n", options);
+                break;
+            case 15:
+                printf("%zu - put down blue fish\n", options);
+                break;
+            }
+            options++;
+        }
+    }
+
+    // pick options (fish in room but not in bag)
+    for (int i = 12; i < 16; i++)
+    {
+        if (bm_has_fish(pp->current_room, i) &&
+            !(pp->bag_bits & (1u << i))) // only print if fish is in room and not already carried
+        {
+            switch (i)
+            {
+            case 12:
+                printf("%zu - pick up one fish\n", options);
+                break;
+            case 13:
+                printf("%zu - pick up two fish\n", options);
+                break;
+            case 14:
+                printf("%zu - pick up red fish\n", options);
+                break;
+            case 15:
+                printf("%zu - pick up blue fish\n", options);
+                break;
+            }
+            options++;
+        }
+    }
 }
