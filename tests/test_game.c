@@ -78,6 +78,20 @@ int main(void)
     // illegal drop not carrying 15
     assert(game_drop(&p, 15) == false);
 
+    // for completeness move remaining fish (13,15) into pond:
+    // pace them in room 0 first, pick and drop.
+    bm_set_fish(0, 13, true);
+    bm_set_fish(0, 15, true);
+    assert(game_move(&p, 0) == true);
+    assert(game_pick(&p, 13) == true);
+    assert(game_pick(&p, 15) == true);
+    assert(game_move(&p, 1) == true);
+    assert(game_drop(&p, 13) == true);
+    assert(game_drop(&p, 15) == true);
+
+    // now pond (1) has 12,13,14,15
+    assert(game_is_victory() == true);
+
     printf("All game tests passed!\n");
     return 0;
 }
