@@ -19,7 +19,7 @@ Each room is represented by an `unsigned short` encoded with adjacency, room num
 - Graph and room data stored compactly using **bitwise encoding**.  
 - Two execution modes:
   - **Default**: Uses hardcoded room values.
-  - **File Input**: Load room configuration from a file.
+  - **File Input**: Load room configuration from a file. (`rooms.txt` provided as example)
 - Modular architecture with well-defined responsibilities across multiple C source files.  
 
 ## Installation & Compilation
