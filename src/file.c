@@ -18,13 +18,17 @@ bool file_load_rooms(const char *path)
     // loop through all 8 room entries
     for (int i = 0; i < 8; i++)
     {
-        unsigned int val;
-        if (fscanf(file, "%x", &val) != 1)
+        unsigned short value;
+
+        // read hexadecimal value (0x format)
+        if (fscanf(file, "0x%x", &value) != 1)
         {
             fclose(file);
             return false;
         }
-        room[i] = (unsigned short)val;
+
+        // store the value in the room array
+        room[i] = (unsigned short)value;
     }
 
     fclose(file);
