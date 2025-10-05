@@ -1,4 +1,4 @@
-// by duna-akin on 9/23/2025
+// by duna-akin on 10/05/2025
 
 #include <stdio.h>
 #include <string.h>
@@ -25,4 +25,64 @@ int main(int argc, char *argv[])
         printf("Invalid arguments.\nUsage:\n  ./fish_game default\n  ./fish_game file input.txt\n");
         return 1;
     }
+
+    // default room setup call
+    if (argc == 2)
+    {
+        // set up room IDs (each room has its index as ID)
+        for (int i = 0; i < 8; i++)
+        {
+            bm_set_room_id(i, i);
+            bm_set_adjacent(i, i, true); // self-adjacency
+        }
+
+        // set up adjacency connections (create a simple linear path)
+        bm_set_adjacent(0, 1, true); // 0 -> 1
+        bm_set_adjacent(1, 2, true); // 1 -> 2
+        bm_set_adjacent(2, 3, true); // 2 -> 3
+        bm_set_adjacent(3, 4, true); // 3 -> 4
+        bm_set_adjacent(4, 5, true); // 4 -> 5
+        bm_set_adjacent(5, 6, true); // 5 -> 6
+        bm_set_adjacent(6, 7, true); // 6 -> 7
+
+        // add some reverse connections for navigation
+        bm_set_adjacent(1, 0, true); // 1 -> 0
+        bm_set_adjacent(2, 1, true); // 2 -> 1
+        bm_set_adjacent(3, 2, true); // 3 -> 2
+        bm_set_adjacent(4, 3, true); // 4 -> 3
+        bm_set_adjacent(5, 4, true); // 5 -> 4
+        bm_set_adjacent(6, 5, true); // 6 -> 5
+        bm_set_adjacent(7, 6, true); // 7 -> 6
+
+        // set pond location (e.g., room 7)
+        bm_set_pond(7, true);
+
+        // distribute fish across different rooms
+        bm_set_fish(3, FISH_ONE, true);  // one fish in room 3
+        bm_set_fish(1, FISH_TWO, true);  // two fish in room 1
+        bm_set_fish(4, FISH_RED, true);  // red fish in room 4
+        bm_set_fish(6, FISH_BLUE, true); // blue fish in room 6
+    }
+
+    // file loaded room setup call
+    if (argc == 3)
+    {
+        // check if we can load
+        if (!file_load_rooms(argv[2]))
+        {
+            printf("Error: Could not load room data from file '%s'\n", argv[2]);
+            return 1;
+        }
+    }
+
+    // initialize and start the game
+    Player player;
+    game_init(&player);
+
+    printf("Welcome to BitFish!\n");
+    printf("Collect all four fish (one, two, red, blue) and bring them to the pond to win!\n\n");
+
+    // MAIN GAME LOOP HERE
+
+    return 0;
 }
